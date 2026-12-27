@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twigo</title>
+<style>
+body{margin:0;background:#4a0d18;color:#fff4dc;font:16px system-ui,sans-serif;text-align:center}
+main{max-width:460px;margin:auto;padding:12px}
+canvas{display:block;margin:auto;touch-action:none}
+input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;margin-top:8px;padding:11px;border:0;border-radius:10px;background:#4a0d18;color:inherit}
+button{background:#f2c14e;color:#2b2100;font-weight:700}
+[hidden]{display:none!important}audio{width:100%;margin-top:8px}.c{position:fixed;top:-20px;animation:f 2.5s linear forwards}@keyframes f{to{transform:translateY(105vh) rotate(540deg)}}img{max-width:100%}p{overflow-wrap:anywhere}
+body{background:radial-gradient(circle at 50% 0,#9b1c2e,#3a0711 75%) fixed}
+section{background:#6b1220;border-radius:22px;padding:14px;margin-top:12px;text-align:left}
+input,select,textarea{border:2px solid #b8893a;background:#4a0d18;font-size:16px}
+textarea{min-height:90px}button{min-height:48px;border-radius:14px;cursor:pointer}
+.lab{display:block;margin-top:14px;font-weight:700}
+.chips,.dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{width:auto;flex:1 0 28%;margin:0;background:#4a0d18;color:#fff4dc;border:2px solid #b8893a}
+.dots button,.dots input{width:46px;height:46px;min-height:0;margin:0;padding:0;border-radius:50%;border:3px solid transparent;flex:none}
+.dots input{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);opacity:1;cursor:pointer}
+.dots input::-webkit-color-swatch{opacity:0}.dots input::-moz-color-swatch{opacity:0}
+.chips .on{border-color:#f2c14e;background:#1f5c41}.dots .on{border-color:#fff;box-shadow:0 0 0 3px #f2c14e}
+:focus-visible{outline:3px solid #fff}
+h1{color:#f2c14e;font-family:Georgia,serif;font-size:2.2rem;margin:8px 0}section{border:1px solid #b8893a}#send,#make{background:linear-gradient(#ffe08a,#d9a232)}h1::before,h1::after{content:" 🎄"}main::before{content:"";display:block;height:14px;background:radial-gradient(circle,#ff5d73 5px,transparent 6px) 0 0/48px 14px,radial-gradient(circle,#f2c14e 5px,transparent 6px) 16px 0/48px 14px,radial-gradient(circle,#5ee0c1 5px,transparent 6px) 32px 0/48px 14px;animation:tw 1.6s infinite alternate}@keyframes tw{to{filter:brightness(1.6)}}@media(prefers-reduced-motion:reduce){main::before{animation:none}}#scene{position:relative;margin:0 -12px;display:flex;flex-direction:column;align-items:center}
+#scene canvas{-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 62%,transparent 100%)}
+#scene.full{position:fixed;inset:0;margin:0;z-index:20;background:#12060d}#scene.full canvas{-webkit-mask-image:none;mask-image:none;border-radius:0!important}
+.bar{display:flex;justify-content:center;gap:10px;margin-top:-20px;position:relative}.full .bar{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.bar button{width:48px;height:48px;margin:0;padding:0;border-radius:50%;background:#6b1220;color:#fff4dc;border:1px solid #f2c14e}.bar button.on{background:#1f5c41}
+.toast{position:absolute;top:12%;left:0;right:0;pointer-events:none;font-weight:700;text-shadow:0 2px 8px #000}
+</style></head><body><main>
+<h1 id="title">Twigo</h1><p id="status"></p><div id="scene"></div>
+<section id="create"><input id="owner" maxlength="30" placeholder="Your name"><select id="theme" aria-label="Theme"><option value="0">Classic</option><option value="1">Folk</option><option value="2">Frosted</option><option value="3">Jewel</option><option value="4">Retro</option></select><select id="top" aria-label="Topper"><option value="star">Star topper</option><option value="angel">Angel topper</option><option value="bow">Bow topper</option></select><button id="make">Create my tree</button></section>
+<section id="give" hidden>
+<select id="kind"><option value="ball">Bauble</option><option value="star">Star</option><option value="bell">Bell</option><option value="cane">Candy cane</option><option value="flake">Snowflake</option><option value="orange">Orange slice</option><option value="bow">Bow</option><option value="gift">Gift box</option></select>
+<input id="color" type="color" value="#ff5d73" aria-label="Colour">
+<input id="from" maxlength="30" placeholder="Your name (or stay anonymous)">
+<textarea id="wish" maxlength="500" placeholder="Your wish (optional if you add a voice note or video)"></textarea>
+<div id="photoRow" hidden><label>Add a photo<input id="photo" type="file" accept="image/*"></label><button id="rec" type="button">Record a voice note (30 s)</button><audio id="preview" controls hidden></audio><button id="film" type="button">Record a video (10 s)</button><label>Or choose a clip (first 10 s is used)<input id="clip" type="file" accept="video/*"></label><video id="vprev" playsinline controls hidden style="width:100%"></video><select id="toy" aria-label="Toy"><option value="">No toy</option><option value="teddy">Teddy bear</option><option value="snowman">Snowman</option><option value="rocket">Rocket</option></select></div>
+<button id="send">Add to the tree</button><button id="mine">Create your own tree</button></section>
+<section id="links" hidden><button id="share">Copy link for friends</button><button id="secret">Copy my secret owner link</button><button id="keep">Download keepsake</button></section>
+<div id="msg" aria-live="polite"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="ui.js"></script>
+</body></html>
