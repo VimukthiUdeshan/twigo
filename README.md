@@ -5,7 +5,11 @@
 **A shared 3D Christmas tree that grows with every wish.**
 Friends add ornaments, gifts, photos, voice notes and videos. On Christmas Day, Santa delivers a surprise.
 
-`Three.js` · `Supabase` · `Web Crypto` · `Netlify`
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Web Crypto](https://img.shields.io/badge/Web%20Crypto-AES--GCM-b11d2b?style=for-the-badge)
+![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+[![Live site](https://img.shields.io/badge/Live-twigo--app.netlify.app-brightgreen?style=for-the-badge)](https://twigo-app.netlify.app/)
 
 </div>
 
